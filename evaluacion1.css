@@ -1,0 +1,264 @@
+/* --- Variables de Héroe --- */
+:root {
+    --rojo: #e62129;
+    --azul-oscuro: #097ce7;
+    --azul-claro: #0055a4;
+    --amarillo: #ffdb00;
+    --blanco: #ffffff;
+    --fondo: #f0f2f5;
+    --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.main-container { /* O el nombre de tu clase principal */
+    height: 100vh; /* 100% de la altura de la ventana */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribuye los elementos */
+    overflow: hidden; /* Evita que aparezca la barra lateral */
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh; /* Obliga a la página a medir exactamente el alto de la pantalla */
+    display: flex;
+    flex-direction: column; /* Alinea Header, Centro y Footer uno bajo otro */
+    overflow: hidden; /* Elimina la barra de desplazamiento lateral */
+    font-family: Arial, sans-serif;
+
+
+
+
+    
+      /* Reduce el tamaño al 80% */
+    zoom: 0.8; 
+    /* Opcional: usando transform para mejor compatibilidad */
+    /* transform: scale(0.8); transform-origin: top center; */
+
+
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--fondo);
+    color: #333;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* --- Header --- */
+header {
+    
+    background: var(--azul-oscuro);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.dev-tag { color: var(--amarillo); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: rgb(245, 7, 7);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: var(--transicion);
+}
+
+.nav-links a:hover { color: var(--amarillo); }
+
+/* --- Hero Section --- */
+.intro {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(228, 8, 8, 0.8), rgba(0, 45, 88, 0.8)), 
+                url('https://wallpapers.com/images/hd/superman-logo-digital-art-m99x2guzx504y6st.jpg') center/cover;
+    color: rgb(255, 255, 255);
+    padding: 0 20px;
+}
+
+.hero-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 5px solid var(--amarillo);
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(255, 219, 0, 0.4);
+}
+
+.hero-name {
+    color: var(--rojo);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+}
+
+.status-bar {
+    background: rgba(255,255,255,0.1);
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+
+.status-bar span { color: #ff0808; margin-right: 8px; }
+
+/* --- Bento Grid --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 180px;
+    gap: 25px;
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: var(--transicion);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 45, 88, 0.15);
+}
+
+.profile-card {
+    grid-column: span 2;
+    grid-row: span 2;
+    text-align: center;
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.badge {
+    background: var(--rojo);
+    color: white;
+    padding: 4px 15px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: fit-content;
+    margin: 0 auto 15px;
+}
+
+.motto-card {
+    grid-column: span 2;
+    background: var(--azul-claro);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-icon {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    opacity: 0.15;
+}
+
+/* --- Habilidades --- */
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.bar {
+    background: #eef2f3;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul-claro), var(--rojo));
+    border-radius: 10px;
+}
+
+/* --- Footer --- */
+footer {
+    background: #0a0a0a;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.social-links {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-link {
+    background: var(--azul-oscuro);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    transition: var(--transicion);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-link:hover {
+    background: var(--rojo);
+    border-color: var(--amarillo);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-name { font-size: 2.5rem; }
+}
+
+@media (max-width: 600px) {
+    .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .profile-card, .motto-card { grid-column: span 1; }
+    header { flex-direction: column; gap: 15px; }
+}
